@@ -1,5 +1,6 @@
 
-import { Clock, CircleCheck, ArrowRight } from "lucide-react"; import PolicySection
+import { Clock, CircleCheck, ArrowRight } from "lucide-react";
+import PolicySection
     from "../components/PolicySection";
 import { Link } from "react-router-dom";
 
@@ -124,7 +125,7 @@ const policies = [
 ];
 export default function PrivacyPolicy() {
     return (
-        <main>
+        <section>
             <article className="w-full max-w-4xl mx-auto px-4 md:px-6 py-10">
                 <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#F2DFCF] text-[#43251C] text-sm">
                     <span>Corner Cafe • Legal & Transparency</span>
@@ -159,6 +160,6 @@ export default function PrivacyPolicy() {
                     </p>
                 </div>
             </article>
-        </main>
+        </section>
     );
 }

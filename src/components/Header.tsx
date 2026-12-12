@@ -2,7 +2,7 @@ import { Search, ShoppingBag, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import cafelogo from "../assets/icon.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 
 const linkStyle = `
@@ -49,7 +49,9 @@ export default function Header() {
                                 <Menu size={22} className={iconStyle} />}
                         </button>}
                         {searchOpen &&
-                            <input className="border-2 border-[#FFF1E7] px-3 py-1 rounded-2xl" type="text">
+                            <input value={userSeacrh}
+                                onChange={(e) => setUserSearch(e.target.value)}
+                                className="border-2 border-[#FFF1E7] px-3 py-1 rounded-2xl" type="text">
                             </input>}
                     </div>
                     <button type="button" aria-label="Search"
