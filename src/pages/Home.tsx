@@ -335,6 +335,80 @@ function Home(){
 </section>
 
 
+<section className="pb-20 pt-10 bg-[#FFF8F5]">
+  <div className="flex gap-6 max-w-5xl mx-auto bg-[#F8E4D6] rounded-[40px] px-12 py-8">
+
+    <div>
+      <div className="pl-3 pt-3">
+        <h3 className="text-lg font-['DM_Sans'] text-[#5A3C2A]">
+          Visit Us Downtown
+        </h3>
+
+        <h1 className="pb-5 text-4xl font-['Playfair_Display'] text-[#43251B]">
+          Come Say Hello
+        </h1>
+
+        <p className="font-['DM_Sans'] text-[#5A3C2A]">
+          We would love to welcome you. Drop by for a morning brew or an
+          <br />
+          afternoon slice of cake in our bright, peaceful reading nooks.
+        </p>
+      </div>
+
+      <div className="pt-6">
+
+        <div className="mb-4 w-120 pl-4 py-2 flex items-center gap-3 bg-white rounded-full">
+          <img
+            className="h-4 w-4 shrink-0"
+            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzI1MUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1tYXAtcGluIHByZXZpZXctaWNvbiI+PHBhdGggZD0iTTIwIDEwYzAgNC45OTMtNS41MzkgMTAuMTkzLTcuMzk5IDExLjc5OWExIDEgMCAwIDEtMS4yMDIgMEM5LjUzOSAyMC4xOTMgNCAxNC45OTMgNCAxMGE4IDggMCAwIDEgMTYgMCIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTAiIHI9IjMiLz48L3N2Zz4="
+            alt="Location"
+          />
+
+          <h5 className="text-sm font-['DM_Sans'] text-[#43251B]">
+            124 Maplewood Avenue, Corner Block, Downtown
+          </h5>
+        </div>
+
+        <div className="mb-4 w-120 pl-4 py-2 flex items-center gap-3 bg-white rounded-full">
+          <img
+            className="h-4 w-4 shrink-0"
+            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzI1MUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1waG9uZSBwcmV2aWV3LWljb24iPjxwYXRoIGQ9Ik0xMy44MzIgMTYuNTY4YTEgMSAwIDAgMCAxLjIxMy0uMzAzbC4zNTUtLjQ2NUEyIDIgMCAwIDEgMTcgMTVoM2EyIDIgMCAwIDEgMiAydjNhMiAyIDAgMCAxLTIgMkExOCAxOCAwIDAgMSAyIDRhMiAyIDAgMCAxIDItMmgzYTIgMiAwIDAgMSAyIDJ2M2EyIDIgMCAwIDEtLjggMS42bC0uNDY4LjM1MWExIDEgMCAwIDAtLjI5MiAxLjIzMyAxNCAxNCAwIDAgMCA2LjM5MiA2LjM4NCIvPjwvc3ZnPg=="
+            alt="Phone"
+          />
+
+          <h5 className="text-sm font-['DM_Sans'] text-[#43251B]">
+            (555) 234-5678
+          </h5>
+        </div>
+
+        <div className="mb-4 w-120 pl-4 py-2 flex items-center gap-3 bg-white rounded-full">
+          <img
+            className="h-4 w-4 shrink-0"
+            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzI1MUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jbG9jayBwcmV2aWV3LWljb24iPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8+PHBhdGggZD0iTTEyIDZ2Nmw0IDIiLz48L3N2Zz4="
+            alt="Opening Hours"
+          />
+
+          <h5 className="text-sm font-['DM_Sans'] text-[#43251B]">
+            124 Maplewood Avenue, Corner Block, Downtown
+          </h5>
+        </div>
+
+      </div>
+    </div>
+
+    <div className="pl-8">
+      <img
+        className="w-50 h-60 w-full rounded-xl"
+        src="cc.png"
+        alt="Corner Cafe"
+      />
+    </div>
+
+  </div>
+</section>
+
+
+
 </>
 
     
