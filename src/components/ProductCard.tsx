@@ -30,7 +30,7 @@ function ProductCard({product}:ProductCardProps) {
                 <h3 className="font-['Playfair_Display'] text-lg text-[#43251B]">
                      {product.name}</h3>
                 <span className="font-['Playfair_Display'] font-bold text-[#43251B]">
-                    ${product.price}</span>     
+                    ₪{product.price}</span>     
             </div>
 
             <p className="font-['DM_Sans'] text-sm text-[#5A3C2A] mt-1 line-clamp-2"> 

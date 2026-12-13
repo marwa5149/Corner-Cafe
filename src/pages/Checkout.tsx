@@ -1,7 +1,9 @@
 
 import { Link } from "react-router";
+import { useState } from "react";
 
 function Checkout() {
+    const [fulfillment, setFulfillment] = useState("pickup");
   return (
     <main className="pl-12 py-4 bg-[#FFF8F5]">
       <div>
@@ -139,8 +141,10 @@ function Checkout() {
               <input
                 type="radio"
                 name="fulfillment"
-                defaultChecked
-                className="mt-1 accent-[#43251B]"
+               value="pickup"
+               defaultChecked
+               onChange={() => setFulfillment("pickup")}
+               className="mt-1 accent-[#43251B]"
               />
 
               <div>
@@ -168,6 +172,8 @@ function Checkout() {
               <input
                 type="radio"
                 name="fulfillment"
+                value="delivery"
+                onChange={() => setFulfillment("delivery")}
                 className="mt-1 accent-[#43251B]"
               />
 
@@ -178,7 +184,7 @@ function Checkout() {
                   </span>
 
                   <span className="rounded-full bg-[#FFD6D4] px-2 py-0.5 text-[10px] text-[#79504A]">
-                    +$2.50
+                    +₪10
                   </span>
                 </div>
 
@@ -193,6 +199,20 @@ function Checkout() {
             </label>
           </div>
         </div>
+        
+        {fulfillment === "delivery" && (
+            <div className="mb-5">
+             <label className="block mb-2 text-xs font-['DM_Sans'] text-black">
+               Delivery Address <span className="text-red-600">*</span>
+            </label>
+
+          <input
+             type="text"
+             placeholder="Enter your delivery address"
+             className="w-full rounded-full bg-[#FFF8F5] px-4 py-3 text-sm font-['DM_Sans'] outline-none"
+           />
+           </div>
+             )}
 
         <div className="mb-5">
           <div className="mb-2 flex items-center justify-between">

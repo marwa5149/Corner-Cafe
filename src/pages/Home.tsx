@@ -3,6 +3,7 @@ import ProductCard from "../components/ProductCard";
 import cafeImage from "../assets/cafe.png";
 import homeImage from "../assets/home.png";
 import ccImage from "../assets/cc.png";
+import { Link } from "react-router";
 
 interface Product {
   id: string;
@@ -74,13 +75,13 @@ function Home(){
 
           
           <div>
-            <button className="mt-5 font-['DM_Sans'] font-semibold flex items-center justify-center bg-[#43251B] text-white w-48 gap-2 p-1 rounded-full shadow-lg transition-all delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 hover:bg-[#5A3C2A]">
+            <Link to="/menu"  className="mt-5 font-['DM_Sans'] font-semibold flex items-center justify-center bg-[#43251B] text-white w-48 gap-2 p-1 rounded-full shadow-lg transition-all delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 hover:bg-[#5A3C2A]">
               Explore Our Menu
               <img
                 className="w-5 h-5"
                 src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS11dGVuc2lscy1jcm9zc2VkIHByZXZpZXctaWNvbiI+PHBhdGggZD0ibTE2IDItMi4zIDIuM2EzIDMgMCAwIDAgMCA0LjJsMS44IDEuOGEzIDMgMCAwIDAgNC4yIDBMMjIgOCIvPjxwYXRoIGQ9Ik0xNSAxNSAzLjMgMy4zYTQuMiA0LjIgMCAwIDAgMCA2bDcuMyA3LjNjLjcuNyAyIC43IDIuOCAwTDE1IDE1Wm0wIDAgNyA3Ii8+PHBhdGggZD0ibTIuMSAyMS44IDYuNC02LjMiLz48cGF0aCBkPSJtMTkgNS03IDciLz48L3N2Zz4="
               />
-            </button>
+            </Link>
           </div>
 
          
@@ -228,7 +229,7 @@ function Home(){
         </div>
 
         <div>
-          <button className="transition-all delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 hover:bg-[#F0D2BD] shadow-md  flex items-center justify-center gap-2 px-4 py-1.5 text-sm font-['DM_Sans'] bg-[#F8E4D6] rounded-full text-[#43251B]">
+          <Link to="/menu" className="transition-all delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 hover:bg-[#F0D2BD] shadow-md  flex items-center justify-center gap-2 px-4 py-1.5 text-sm font-['DM_Sans'] bg-[#F8E4D6] rounded-full text-[#43251B]">
             View Full Menu
 
             <img
@@ -236,7 +237,7 @@ function Home(){
               src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzI1MUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1hcnJvdy1yaWdodCBwcmV2aWV3LWljb24iPjxwYXRoIGQ9Ik01IDEyaDE0Ii8+PHBhdGggZD0ibTEyIDUgNyA3LTcgNyIvPjwvc3ZnPg=="
               alt="Arrow right"
             />
-          </button>
+          </Link>
         </div>
 
       </div>
