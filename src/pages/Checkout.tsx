@@ -77,7 +77,8 @@ function Checkout() {
           </div>
         </div>
       </div>
-
+     <div className="flex justify-between">
+        <div>
       <div className="mt-6 w-[570px] rounded-2xl bg-white p-6 shadow-sm">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
@@ -199,7 +200,7 @@ function Checkout() {
             </label>
           </div>
         </div>
-        
+
         {fulfillment === "delivery" && (
             <div className="mb-5">
              <label className="block mb-2 text-xs font-['DM_Sans'] text-black">
@@ -288,6 +289,88 @@ function Checkout() {
           Cafe.
         </p>
       </div>
+
+         </div> 
+
+<div className="bg-white rounded-2xl shadow-md mr-6 mt-6 w-150 h-130">
+
+  <div className="flex items-center justify-between mb-6">
+    <div>
+      <h1 className="pl-6 pt-6 text-xl font-['Playfair_Display'] text-[#43251B]">
+        Order Summary
+      </h1>
+    </div>
+
+    <div className="pr-5 pt-6">
+      <span className="rounded-full bg-[#FFD6D4] px-3 py-1 text-xs font-['DM_Sans'] text-[#79504A]">
+        0 items
+      </span>
+    </div>
+  </div>
+
+  <hr className="mt-50 border-t border-[#43251B]/10 my-4" />
+
+  <div className="w-80 mx-5">
+
+    <div className="w-140 rounded-2xl bg-[#FFF1E8] p-5">
+
+      <div className="flex items-center justify-between text-sm font-['DM_Sans'] text-[#5A3C2A]">
+        <span>Items Subtotal</span>
+        <span className="text-[#43251B]">₪0.00</span>
+      </div>
+
+      <div className="mt-2 flex items-center justify-between text-sm font-['DM_Sans'] text-[#5A3C2A]">
+        <span>Cafe Pickup Fee</span>
+        <span> ₪0.00</span>
+      </div>
+
+      <div className="mt-5 flex items-center justify-between">
+        <span className="text-lg font-semibold font-['DM_Sans'] text-[#43251B]">
+          Total Amount
+        </span>
+
+        <span className="text-xl font-bold font-['Playfair_Display'] text-[#43251B]">
+          ₪0.00
+        </span>
+      </div>
+
+    </div>
+
+    <div className="pl-6 mt-3 grid grid-cols-2 gap-70">
+
+      <div className="w-60 flex flex-col items-center gap-1 rounded-full bg-[#F8E4D6] px-4 py-3">
+        <img
+          className="h-4 w-4"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzI1MUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jb2ZmZWUgcHJldmlldy1pY29uIj48cGF0aCBkPSJNMTAgMnYyIi8+PHBhdGggZD0iTTE0IDJ2MiIvPjxwYXRoIGQ9Ik0xNiA4YTEgMSAwIDAgMSAxIDF2OGE0IDQgMCAwIDEtNCA0SDdhNCA0IDAgMCAxLTQtNFY5YTEgMSAwIDAgMSAxLTFoMTRhNCA0IDAgMSAxIDAgOGgtMSIvPjxwYXRoIGQ9Ik02IDJ2MiIvPjwvc3ZnPg=="
+          alt="Coffee cup"
+        />
+
+        <span className="text-[10px] font-semibold font-['DM_Sans'] text-[#43251B]">
+          100% Arabica Fair Trade
+        </span>
+      </div>
+
+      <div className="w-60 flex flex-col items-center gap-1 rounded-full bg-[#F8E4D6] px-4 py-3">
+        <img
+          className="h-4 w-4"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzI1MUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jcm9pc3NhbnQgcHJldmlldy1pY29uIj48cGF0aCBkPSJNMTAuMiAxOEg0Ljc3NGExLjUgMS41IDAgMCAxLTEuMzUyLS45NyAxMSAxMSAwIDAgMSAuMTMyLTYuNDg3Ii8+PHBhdGggZD0iTTE4IDEwLjJWNC43NzRhMS41IDEuNSAwIDAgMC0uOTctMS4zNTIgMTEgMTEgMCAwIDAtNi40ODYuMTMyIi8+PHBhdGggZD0iTTE4IDVhNCAzIDAgMCAxIDQgMyAyIDIgMCAwIDEtMiAyIDEwIDEwIDAgMCAwLTUuMTM5IDEuNDIiLz48cGF0aCBkPSJNNSAxOGEzIDQgMCAwIDAgMyA0IDIgMiAwIDAgMCAyLTIgMTAgMTAgMCAwIDEgMS40Mi01LjE0Ii8+PHBhdGggZD0iTTguNzA5IDIuNTU0YTEwIDEwIDAgMCAwLTYuMTU1IDYuMTU1IDEuNSAxLjUgMCAwIDAgLjY3NiAxLjYyNmw5LjgwNyA1LjQyYTIgMiAwIDAgMCAyLjcxOC0yLjcxOGwtNS40Mi05LjgwN2ExLjUgMS41IDAgMCAwLTEuNjI2LS42NzYiLz48L3N2Zz4="
+          alt="Croissant"
+        />
+
+        <span className="text-[10px] font-semibold font-['DM_Sans'] text-[#43251B]">
+          Handcrafted Daily
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+
+       </div>
+
     </main>
   );
 }
