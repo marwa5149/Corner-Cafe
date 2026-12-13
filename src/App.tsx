@@ -6,11 +6,11 @@ import ProductDetailsModal from './components/ProductDetailsModal'
 import type { Product } from './types/product'
 const categories =
  ['All Items',
-  'Hot Coffee',
-
-  'Iced Coffee',
   'Fresh Juices',
 
+  'Iced Coffee',
+  
+  'Hot Coffee',
   'Cakes',
   'Desserts',
   'Pastries',]

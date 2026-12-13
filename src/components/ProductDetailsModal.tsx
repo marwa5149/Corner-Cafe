@@ -8,41 +8,41 @@ type ProductDetailsModalProps = {
   onClose: () => void
   onViewDetails: (product: Product) => void
 }
-
 function ProductDetailsModal({ //pop
   product,
   products,
   onClose,
   onViewDetails,
 }: ProductDetailsModalProps) {
-
   const images = [
     ...new Set([product.mainImage, ...(product.gallery ?? [])])
   ]
   //roundom 
- const recommendedProducts = useMemo(() => {
+  const recommendedProducts = useMemo(() => {
   const availableProducts = products.filter(
     (item) => item.id !== product.id // 24-1
   )
-
   return availableProducts
     .sort(() => Math.random() - 0.5)
     .slice(0, 3) //3 rondom item
 }, [products, product.id])
   const [activeImage, setActiveImage] = useState(product.mainImage)
-
-  // 1 photo
+  const [quantity, setQuantity] = useState(1) //count
+    // 1 photo
   useEffect(() => {
     setActiveImage(product.mainImage)
+    //count1
   }, [product.mainImage])
-
+    useEffect(() => {
+    setQuantity(1)
+    }, [product.id])
   return (
     <div
       onClick={onClose} // out pop --> close
         className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"    >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[90vh] w-full overflow-y-auto rounded-3xl bg-[#fff1ec] p-5 shadow-2xl sm:p-8"      >
+        className="relative max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-3xl bg-[#fff1ec] p-5 shadow-2xl sm:p-8">
         {/* btr x  */}
         <button
           type="button"
@@ -104,11 +104,38 @@ function ProductDetailsModal({ //pop
               </p>
             }
 
-            {/* btn card */}
+            {/* count */}
+            <div className="mt-5 mb-0 flex justify-start">
+              <div className="flex items-center gap-5 rounded-full bg-[#f9e8dc] px-5 py-2">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
+                  disabled={quantity === 1}
+                  className="text-xl font-semibold text-[#43251c] disabled:opacity-30"
+                >
+                  −
+                </button>
+
+                <span className="min-w-4 text-center font-semibold">
+                  {quantity} 
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setQuantity((prev) => Math.min(10, prev + 1))}
+                  disabled={quantity === 10}
+                  className="text-xl font-semibold text-[#43251c] disabled:opacity-30"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            {/* btn add card */}
             <button
               type="button"
               disabled
-              className="mt-8 w-full rounded-full border-[1px] border-[#43251c] bg-white px-6 py-4 text-sm font-semibold text-[#43251c] transition duration-300 hover:bg-[#43251c] hover:text-white"
+              className="mt-4 w-full rounded-full border-[1px] border-[#43251c] bg-white px-6 py-4 text-sm font-semibold text-[#43251c] transition duration-300 hover:bg-[#43251c] hover:text-white"
             >
               Add to Cart     {product.price} ₪
             </button> 

@@ -8,7 +8,7 @@ type ProductCardProps = {
 
 function ProductCard({ product, onViewDetails }: ProductCardProps) {//from dad
   return (             //1    ,2             ,3          ,4                      ,5       ,6  ,7                 300ms ,8                   9,             
-    <article className="group overflow-hidden rounded-3xl border border-[#eadbd2] bg-white p-3 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <article className="group overflow-hidden rounded-3xl border border-[#eadbd2] bg-white p-3 transition duration-300 hover:-translate-y-1 hover:shadow-lg  flex h-full flex-col">
                         
       {/* imag in square1     ,1        ,2             ,3           ,4                                */} 
       <div className="aspect-[3/3] overflow-hidden rounded-2xl bg-[#eadbd2]">
@@ -20,14 +20,14 @@ function ProductCard({ product, onViewDetails }: ProductCardProps) {//from dad
       </div>
 
       {/* txt undr imag1 */}
-      <div className="px-2 pb-2 pt-4">
+      <div className="px-2 pb-2 pt-4 flex flex-1 flex-col">
 
-        <div className="flex justify-between ">
-          <h3 className="font-serif text-lg font-bold">
+        <div className="flex min-h-14 items-start justify-between gap-2">
+          <h3 className="min-w-0 flex-1 line-clamp-2 font-serif text-lg font-bold leading-7">
             {product.name}
           </h3>
 
-          <span className=" text-sm font-semibold">
+          <span className="shrink-0 whitespace-nowrap text-sm font-semibold">
             {product.price} ₪
           </span> 
         </div>
@@ -36,7 +36,7 @@ function ProductCard({ product, onViewDetails }: ProductCardProps) {//from dad
           {product.shortDescription}
         </p>
 
-        {/* btn al img */}
+        {/* btn al viw */}
         <button
           type="button"
           onClick={() => onViewDetails(product)}
