@@ -1,21 +1,31 @@
-
+//Menu
 import ProductCard from './components/ProductCard'
 import { useProducts } from './hooks/useProducts'
-
+import { useState } from 'react'
+import ProductDetailsModal from './components/ProductDetailsModal'
+import type { Product } from './types/product'
 const categories =
  ['All Items',
   'Hot Coffee',
-  'Hot Drinks',
+
   'Iced Coffee',
   'Fresh Juices',
-  'Cold Drinks',
+
   'Cakes',
   'Desserts',
   'Pastries',]
 
 function App() {
   const { products, loading } = useProducts()
-
+  const [selectedCategory, setSelectedCategory] = useState('All Items')
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
+  const filteredProducts =
+   selectedCategory === 'All Items'
+      ? products
+      : products.filter(
+          (product) => product.category === selectedCategory
+        )
+  
   return (
     <main className="min-h-screen bg-[#fff8f4] text-[#43251c]">
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12">
@@ -38,19 +48,20 @@ function App() {
 
         {/* Categories */}
         <div className="flex flex-wrap gap-3">
-          {categories.map((category, index) => (
-            <span
+          {categories.map((category) => (
+           <button
               key={category}
-              className={`rounded-full px-5 py-2.5 text-sm font-medium ${
-                index === 0
+              onClick={() => setSelectedCategory(category)}
+              className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${
+                selectedCategory === category
                   ? 'bg-[#43251c] text-white'
-                  : 'border border-[#eadbd2] bg-white'
+                  : 'border border-[#eadbd2] bg-white text-[#43251c] hover:bg-[#f8e8dc]'
               }`}
             >
               {category}
-            </span>
+            </button>
           ))}
-        </div>
+      </div>
 
         {/* Products */}
         <section className="mt-12">
@@ -66,16 +77,14 @@ function App() {
               Loading products...
             </p>
           )}
-          
-          {!loading &&  products.length > 0 && (
+
+          {!loading && filteredProducts.length > 0 && (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {products.map((product) => (
+              {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
-                  onViewDetails={(selectedProduct) =>
-                    console.log('Selected:', selectedProduct)
-                  }
+                  onViewDetails={(product) => setSelectedProduct(product)}
                 />
               ))}
             </div>
@@ -84,6 +93,14 @@ function App() {
         </section>
 
       </section>
+      {selectedProduct && (
+        <ProductDetailsModal
+          product={selectedProduct}
+          products={products}
+          onClose={() => setSelectedProduct(null)}
+          onViewDetails={(product) => setSelectedProduct(product)}
+        />
+      )}
     </main>
   )
 }
