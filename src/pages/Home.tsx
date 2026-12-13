@@ -1,5 +1,8 @@
 import { useEffect, useState} from "react";
 import ProductCard from "../components/ProductCard";
+import cafeImage from "../assets/cafe.png";
+import homeImage from "../assets/home.png";
+import ccImage from "../assets/cc.png";
 
 interface Product {
   id: string;
@@ -114,7 +117,7 @@ function Home(){
         <div className="p-2 bg-[#F8E4D6] pl-2 rounded-xl mb-12 mx-1">
           <div>
             <img
-              src="/home.png"
+              src={homeImage}
               alt="Corner Cafe"
               className="rounded-xl w-85 h-100"
             />
@@ -132,7 +135,7 @@ function Home(){
 
       <img
         className="w-full rounded-xl"
-        src="/cafe.png"
+        src={cafeImage}
         alt="Corner Cafe"
       />
 
@@ -399,7 +402,7 @@ function Home(){
     <div className="pl-8">
       <img
         className="w-50 h-60 w-full rounded-xl"
-        src="cc.png"
+        src={ccImage}
         alt="Corner Cafe"
       />
     </div>
