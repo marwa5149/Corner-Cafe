@@ -8,6 +8,7 @@ import Cart from './pages/Cart';
 import Home from './pages/home';
 import Menu from './pages/menu';
 import Checkout from './pages/Checkout';
+import Undefined from './pages/Undefined';
 //import Menu from './pages/Menu';
 
 function App() {
@@ -25,9 +26,9 @@ function App() {
           <Route path="/menu" element={<Menu />} />
           <Route path="/contact" element={<div>contact</div>} />
           <Route path="/Checkout" element={<Checkout />} />
-        
+
           <Route path="/cart" element={<Cart />} />
-          <Route path="*" element={<div>Undefined</div>} />
+          <Route path="*" element={<Undefined />} />
 
         </Routes>
       </main>
