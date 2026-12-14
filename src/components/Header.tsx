@@ -1,5 +1,5 @@
 import { Search, ShoppingBag, Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import cafelogo from "../assets/icon.png";
 import { useState } from "react";
@@ -23,6 +23,7 @@ export default function Header() {
     const cartCount = cart.reduce(
         (total, item) => total + item.quantity, 0
     );
+    const navigate = useNavigate();
     return (
         <header className="bg-stone-50 text-[#544744]  shadow-md ">
 
@@ -54,6 +55,17 @@ export default function Header() {
                         {searchOpen &&
                             <input value={userSeacrh}
                                 onChange={(e) => setUserSearch(e.target.value)}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                        if (userSeacrh.trim()) {
+                                            navigate(`/menu?search=${encodeURIComponent(userSeacrh)}`);
+                                        } else {
+                                            navigate("/menu");
+                                        }
+
+                                        setSearchOpen(false);
+                                    }
+                                }}
                                 className="border-2 border-[#FFF1E7] px-3 py-1 rounded-2xl" type="text">
                             </input>}
                     </div>
@@ -66,7 +78,7 @@ export default function Header() {
 
                     <Link to="/cart" aria-label="Shopping Cart" className="relative">
                         <ShoppingBag size={22} className={iconStyle} />
-                        { cartCount > 0 &&   <span className="absolute -top-4 -right-3 bg-[#43251C] text-sm rounded-full  text-white w-5 h-5 text-center  ">
+                        {cartCount > 0 && <span className="absolute -top-4 -right-3 bg-[#43251C] text-sm rounded-full  text-white w-5 h-5 text-center  ">
                             {cartCount}
                         </span>}
                     </Link>

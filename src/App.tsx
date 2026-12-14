@@ -25,9 +25,9 @@ function App() {
           <Route path="/menu" element={<Menu />} />
           <Route path="/contact" element={<div>contact</div>} />
           <Route path="/Checkout" element={<Checkout />} />
-
+        
           <Route path="/cart" element={<Cart />} />
-
+          <Route path="*" element={<div>Undefined</div>} />
 
         </Routes>
       </main>

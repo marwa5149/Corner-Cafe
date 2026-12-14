@@ -2,6 +2,7 @@
 import ProductCard from '../components/ProductCard'
 import { useProducts } from '../hooks/useProducts'
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import ProductDetailsModal from '../components/ProductDetailsModal'
 import type { Product } from '../types/product'
 
@@ -18,14 +19,27 @@ const categories =
 
 function Menu() {
     const { products, loading } = useProducts()
+    {/*Nada start*/ }
+    const [searchParams] = useSearchParams()
+    const searchTerm = searchParams.get('search') || ''
+    {/*Nada End-*/ }
+
     const [selectedCategory, setSelectedCategory] = useState('All Items')
     const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
+    {/*ندى: غيرت الكود من 
     const filteredProducts =
-        selectedCategory === 'All Items'
-            ? products
-            : products.filter(
-                (product) => product.category === selectedCategory
-            )
+    selectedCategory === 'All Items'
+        ? products
+        : products.filter(
+            (product) => product.category === selectedCategory
+        ) 
+            الى */ }
+
+    const filteredProducts = products.filter((product) =>
+        (selectedCategory === 'All Items' || product.category === selectedCategory)
+        &&
+        product.name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
     return (
         <main className="min-h-screen bg-[#fff8f4] text-[#43251c]">
@@ -48,16 +62,16 @@ function Menu() {
                 </div>
 
                 {/* Categories */}
-                
+
                 <div className="flex flex-wrap gap-3">
                     {categories.map((category) => (
                         <button
                             key={category}
-                            
+
                             onClick={() => setSelectedCategory(category)}
                             className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${selectedCategory === category
-                                    ? 'bg-[#43251c] text-white'
-                                    : 'border border-[#eadbd2] bg-white text-[#43251c] hover:bg-[#f8e8dc]'
+                                ? 'bg-[#43251c] text-white'
+                                : 'border border-[#eadbd2] bg-white text-[#43251c] hover:bg-[#f8e8dc]'
                                 }`}
                         >
                             {category}
@@ -91,6 +105,13 @@ function Menu() {
                             ))}
                         </div>
                     )}
+                    {/* Nada start */}
+                    {!loading && filteredProducts.length === 0 && (
+                        <p className="py-12 text-center text-[#806c62]">
+                            No products found.
+                        </p>
+                    )}
+                    {/* Nada End */}
 
                 </section>
 
