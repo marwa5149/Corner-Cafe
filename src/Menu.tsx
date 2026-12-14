@@ -30,7 +30,7 @@ function App() {
     <main className="min-h-screen bg-[#fff8f4] text-[#43251c]">
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12">
 
-        {/* Menu Heading */}
+        {/*top txt*/}
         <div className="mb-10">
           <p className="mb-3 text-xs font-semibold text-[#9b8175]">
             C O R N E R C A F E  /  M E N U
@@ -46,7 +46,7 @@ function App() {
           </p>
         </div>
 
-        {/* Categories */}
+        {/* items*/}
         <div className="flex flex-wrap gap-3">
           {categories.map((category) => (
            <button
@@ -63,7 +63,7 @@ function App() {
           ))}
       </div>
 
-        {/* Products */}
+        {/* my products */}
         <section className="mt-12">
 
           <div className="mb-7">
