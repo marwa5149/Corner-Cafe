@@ -1,9 +1,24 @@
 
 import { Link } from "react-router";
 import { useState } from "react";
+import { useCart } from "../hooks/useCart";
 
 function Checkout() {
   const [fulfillment, setFulfillment] = useState("pickup");
+  const { cart } = useCart();
+
+  const itemCount = cart.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
+  const subtotal = cart.reduce(
+    (total, item) => total + Number(item.price) * item.quantity,
+    0
+  );
+
+  const deliveryFee = fulfillment === "delivery" ? 10 : 0;
+  const total = subtotal + deliveryFee;
 
   return (
     <main className="bg-[#FFF8F5] px-4 sm:px-6 lg:pl-12 lg:pr-6 py-4">
@@ -74,7 +89,6 @@ function Checkout() {
       </div>
 
       <div className="mt-2 flex flex-col lg:flex-row lg:items-start gap-6">
-        {/* Customer Details */}
         <div className="w-full lg:flex-1 lg:max-w-[570px] min-w-0">
           <div className="mt-6 w-full rounded-2xl bg-white p-4 sm:p-6 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
@@ -234,7 +248,7 @@ function Checkout() {
             <div className="rounded-2xl bg-[#F8E4D6] p-3 sm:p-4">
               <h3 className="mb-1 text-base font-semibold font-['DM_Sans'] text-[#43251B] flex items-center gap-2">
                 <img
-                  src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzI1MUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jcmVkaXQtY2FyZCBwcmV2aWV3LWljb24iPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIxNCIgeD0iMiIgeT0iNSIgcng9IjIiLz48bGluZSB4MT0iMiIgeDI9IjIyIiB5MT0iMTAiIHkyPSIxMCIvPjxwYXRoIGQ9Ik02IDE0aDIiLz48L3N2Zz4="
+                  src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtY3JlZGl0LWNhcmQgcHJldmlldy1pY29uIj48cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIHg9IjIiIHk9IjUiIHJ4PSIyIi8+PGxpbmUgeDE9IjIiIHgyPSIyMiIHkxPSIxMCIgeTI9IjEwIi8+PHBhdGggZD0iTTYgMTRoMiIvPjwvc3ZnPg=="
                   alt="Payment"
                   className="w-5 h-5 shrink-0"
                 />
@@ -289,31 +303,67 @@ function Checkout() {
           </div>
         </div>
 
-        {/* Order Summary */}
         <div className="w-full lg:flex-1 lg:min-w-0 mt-0 lg:mt-6">
-          <div className="bg-white rounded-2xl shadow-md w-full min-h-[520px] p-4 sm:p-6">
+          <div className="bg-white rounded-2xl shadow-md w-full p-4 sm:p-6">
             <div className="flex items-center justify-between gap-3 mb-6">
               <h1 className="text-xl font-['Playfair_Display'] text-[#43251B]">
                 Order Summary
               </h1>
 
               <span className="rounded-full bg-[#FFD6D4] px-3 py-1 text-xs font-['DM_Sans'] text-[#79504A] shrink-0">
-                0 items
+                {itemCount} {itemCount === 1 ? "item" : "items"}
               </span>
             </div>
 
-            <hr className="mt-50 border-t border-[#43251B]/10 my-4" />
+            <div className="space-y-4">
+              {cart.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <img
+                      src={item.mainImage}
+                      alt={item.name}
+                      className="w-16 h-16 rounded-xl object-cover shrink-0"
+                    />
+
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#43251B]">
+                        {item.name}
+                      </p>
+
+                      <p className="text-xs text-[#43251B]/60">
+                        Qty: {item.quantity}
+                      </p>
+
+                      <p className="text-xs text-[#5A3C2A]">
+                        ₪{Number(item.price).toFixed(2)} each
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="text-sm font-semibold text-[#43251B] shrink-0">
+                    ₪{(Number(item.price) * item.quantity).toFixed(2)}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <hr className="border-t border-[#43251B]/10 my-4" />
 
             <div className="w-full">
               <div className="w-full rounded-2xl bg-[#FFF1E8] p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-2 text-sm font-['DM_Sans'] text-[#5A3C2A]">
                   <span>Items Subtotal</span>
-                  <span className="text-[#43251B]">₪0.00</span>
+                  <span className="text-[#43251B]">₪{subtotal.toFixed(2)}</span>
                 </div>
 
                 <div className="mt-2 flex items-center justify-between gap-2 text-sm font-['DM_Sans'] text-[#5A3C2A]">
-                  <span>{fulfillment === "delivery" ? "Delivery Fee" : "Cafe Pickup Fee"}</span>
-                  <span>₪0.00</span>
+                  <span>
+                    {fulfillment === "delivery" ? "Delivery Fee" : "Cafe Pickup Fee"}
+                  </span>
+                  <span>₪{deliveryFee.toFixed(2)}</span>
                 </div>
 
                 <div className="mt-5 flex items-center justify-between gap-2">
@@ -322,7 +372,7 @@ function Checkout() {
                   </span>
 
                   <span className="text-xl font-bold font-['Playfair_Display'] text-[#43251B]">
-                    ₪0.00
+                    ₪{total.toFixed(2)}
                   </span>
                 </div>
               </div>
@@ -331,7 +381,7 @@ function Checkout() {
                 <div className="flex flex-col items-center justify-center gap-1 rounded-2xl sm:rounded-full bg-[#F8E4D6] px-3 py-3">
                   <img
                     className="h-4 w-4"
-                    src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzI1MUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkLWNvZmZlZSI+PHBhdGggZD0iTTEwIDJ2MiIvPjxwYXRoIGQ9Ik0xNCAydjIiLz48cGF0aCBkPSJNMTYgOGExIDEgMCAwIDEgMSAxdjhhNCA0IDAgMCAxLTQgNEg3YTQgNCAwIDAgMS00LTRWOGgxNGE0IDQgMCAxIDEgMCA4aC0xIi8+PHBhdGggZD0iTTYgMnYyIi8+PC9zdmc+"
+                    src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzI1MUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jb2ZmZWUiPjxwYXRoIGQ9Ik0xMCAydjIiLz48cGF0aCBkPSJNMTQgMnYyIi8+PHBhdGggZD0iTTE2IDhhMSAxIDAgMCAxIDEgMXY4YTQgNCAwIDAgMS00IDRIN2E0IDQgMCAwIDEtNC00VjhoMTRhNCA0IDAgMSAxIDAgOGgtMSIvPjxwYXRoIGQ9Ik02IDJ2MiIvPjwvc3ZnPg=="
                     alt="Coffee cup"
                   />
 
