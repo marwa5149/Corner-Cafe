@@ -9,7 +9,7 @@ export function useProducts() {
   const [loading, setLoading] = useState(true) // msg loading product 
 
   useEffect(() => {
-    async function fetchProducts() { 
+    async function fetchProducts() {
       try {
         const response = await fetch(API_URL)//http
         if (!response.ok) {

@@ -5,32 +5,32 @@ import { useState } from 'react'
 import ProductDetailsModal from './components/ProductDetailsModal'
 import type { Product } from './types/product'
 const categories =
- ['All Items',
-  'Fresh Juices',
+  ['All Items',
+    'Fresh Juices',
 
-  'Iced Coffee',
-  
-  'Hot Coffee',
-  'Cakes',
-  'Desserts',
-  'Pastries',]
+    'Iced Coffee',
+
+    'Hot Coffee',
+    'Cakes',
+    'Desserts',
+    'Pastries',]
 
 function App() {
   const { products, loading } = useProducts()
   const [selectedCategory, setSelectedCategory] = useState('All Items')
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const filteredProducts =
-   selectedCategory === 'All Items'
+    selectedCategory === 'All Items'
       ? products
       : products.filter(
-          (product) => product.category === selectedCategory
-        )
-  
+        (product) => product.category === selectedCategory
+      )
+
   return (
     <main className="min-h-screen bg-[#fff8f4] text-[#43251c]">
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12">
 
-        {/*top txt*/}
+        {/*top txt 1*/}
         <div className="mb-10">
           <p className="mb-3 text-xs font-semibold text-[#9b8175]">
             C O R N E R C A F E  /  M E N U
@@ -46,24 +46,23 @@ function App() {
           </p>
         </div>
 
-        {/* items*/}
+        {/* items 2*/}
         <div className="flex flex-wrap gap-3">
           {categories.map((category) => (
-           <button
+            <button
               key={category}
               onClick={() => setSelectedCategory(category)}
-              className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${
-                selectedCategory === category
-                  ? 'bg-[#43251c] text-white'
-                  : 'border border-[#eadbd2] bg-white text-[#43251c] hover:bg-[#f8e8dc]'
-              }`}
+              className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${selectedCategory === category
+                ? 'bg-[#43251c] text-white'
+                : 'border border-[#eadbd2] bg-white text-[#43251c] hover:bg-[#f8e8dc]'
+                }`}
             >
               {category}
             </button>
           ))}
-      </div>
+        </div>
 
-        {/* my products */}
+        {/* my products 3*/}
         <section className="mt-12">
 
           <div className="mb-7">
