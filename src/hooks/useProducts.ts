@@ -19,7 +19,7 @@ export function useProducts() {
         //java
         const data: Product[] = await response.json()
         setProducts(data) //cin
-      } catch (err) {//error
+      } catch { //error
       } finally {
         setLoading(false)
       }

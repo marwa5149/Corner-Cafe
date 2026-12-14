@@ -66,7 +66,7 @@ function App() {
         {/* Products */}
         <section className="mt-12">
 
-          <div className="mb-7 flex items-center justify-between">
+          <div className="mb-7">
             <h2 className="font-serif text-3xl font-bold">
               Our Products
             </h2>
@@ -78,13 +78,13 @@ function App() {
             </p>
           )}
 
-          {!loading && filteredProducts.length > 0 && (
+          {!loading && (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
-                  onViewDetails={(product) => setSelectedProduct(product)}
+                  onViewDetails={setSelectedProduct}
                 />
               ))}
             </div>
@@ -98,7 +98,7 @@ function App() {
           product={selectedProduct}
           products={products}
           onClose={() => setSelectedProduct(null)}
-          onViewDetails={(product) => setSelectedProduct(product)}
+          onViewDetails={setSelectedProduct}
         />
       )}
     </main>

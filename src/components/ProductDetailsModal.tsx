@@ -72,8 +72,7 @@ function ProductDetailsModal({ //pop
                     key={index}
                     type="button"
                     onClick={() => setActiveImage(image)}
-                    className={`group h-16 w-16 rounded-xl border bg-white p-1 transition duration-300 hover:-translate-y-1 hover:shadow-lg `}
-                >
+                    className="group h-16 w-16 rounded-xl border bg-white p-1 transition duration-300 hover:-translate-y-1 hover:shadow-lg"                >
                   <img
                     src={image}
                     alt={`${product.name} ${index + 1}`}
@@ -98,18 +97,18 @@ function ProductDetailsModal({ //pop
               {product.fullDescription || product.shortDescription}
             </p>
 
-            {
-              <p className="mt-3 text-sm italic text-[#9b8175]">
-                {product.tagline}
-              </p>
-            }
+
+            <p className="mt-3 text-sm italic text-[#9b8175]">
+              {product.tagline}
+            </p>
+
 
             {/* count */}
             <div className="mt-5 mb-0 flex justify-start">
               <div className="flex items-center gap-5 rounded-full bg-[#f9e8dc] px-5 py-2">
                 <button
                   type="button"
-                  onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
+                  onClick={() => setQuantity(quantity - 1)}
                   disabled={quantity === 1}
                   className="text-xl font-semibold text-[#43251c] disabled:opacity-30"
                 >
@@ -122,7 +121,7 @@ function ProductDetailsModal({ //pop
 
                 <button
                   type="button"
-                  onClick={() => setQuantity((prev) => Math.min(10, prev + 1))}
+                  onClick={() => setQuantity(quantity + 1)}
                   disabled={quantity === 10}
                   className="text-xl font-semibold text-[#43251c] disabled:opacity-30"
                 >

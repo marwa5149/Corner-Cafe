@@ -40,7 +40,7 @@ function ProductCard({ product, onViewDetails }: ProductCardProps) {//from dad
         <button
           type="button"
           onClick={() => onViewDetails(product)}
-          className="mt-4 w-full rounded-full bg-[#f9e8dc] px-3 py-3 text-sm font-semibold text-[#43251c] transition hover:bg-[#43251c] hover:text-white"
+          className="mt-auto w-full rounded-full bg-[#f9e8dc] px-3 py-3 text-sm font-semibold text-[#43251c] transition hover:bg-[#43251c] hover:text-white"
         >
           View Product 
         </button>
