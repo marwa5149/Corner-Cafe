@@ -1,4 +1,3 @@
-
 import { Routes, Route } from "react-router";
 
 import Header from "./components/Header";
@@ -12,6 +11,8 @@ import Cart from "./pages/Cart";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Menu from "./pages/menu";
 import Undefined from "./pages/Undefined";
+import ContactUs from "./ContactUs";
+
 
 import "./App.css";
 
@@ -29,7 +30,7 @@ function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/menu" element={<Menu />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/contact" element={<div>contact</div>} />
+          <Route path="/contact" element={<ContactUs />} />
 
           <Route path="*" element={<Undefined />} />
         </Routes>

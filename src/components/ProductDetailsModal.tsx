@@ -3,7 +3,6 @@ import { useEffect, useState, useMemo } from 'react' //random
 import type { Product } from '../types/product' //product.ts
 import { useCart } from '../hooks/useCart'
 
-
 type ProductDetailsModalProps = {
     product: Product
     products: Product[] // may u like
@@ -39,7 +38,7 @@ function ProductDetailsModal({ //pop
         setQuantity(1)
     }, [product.id])
     const { addToCart } = useCart();
-    
+
     return (
         <div
             onClick={onClose} // out pop --> close
@@ -145,7 +144,7 @@ function ProductDetailsModal({ //pop
                         >
                             Add to Cart     {product.price} ₪
                         </button>
-                          
+
                     </div>
                 </div>
 
