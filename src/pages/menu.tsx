@@ -2,7 +2,7 @@
 import ProductCard from '../components/ProductCard'
 import { useProducts } from '../hooks/useProducts'
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router'
 import ProductDetailsModal from '../components/ProductDetailsModal'
 import type { Product } from '../types/product'
 

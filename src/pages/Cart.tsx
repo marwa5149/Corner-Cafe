@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { BadgeCheck, Armchair, ClockCheck, Coffee, Store, Trash, TextPen, NotepadText, CircleExclamationPoint, ArrowRight, ShoppingCart, LockKeyhole } from "lucide-react"
 import CartItem from "../components/CartItem";
 

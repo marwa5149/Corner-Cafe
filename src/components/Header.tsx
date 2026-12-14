@@ -1,5 +1,5 @@
 import { Search, ShoppingBag, Menu, X } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 
 import cafelogo from "../assets/icon.png";
 import { useState } from "react";
@@ -25,7 +25,7 @@ export default function Header() {
     );
     const navigate = useNavigate();
     return (
-        <header className="bg-stone-50 text-[#544744]  shadow-md ">
+        <header className="sticky top-0 bg-[#FFF8F5] text-[#544744]  shadow-md ">
 
             <div className="flex items-center justify-between px-4 md:px-8 py-3 md:h-25">
                 <Link

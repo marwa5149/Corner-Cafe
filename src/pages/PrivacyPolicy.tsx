@@ -2,7 +2,7 @@
 import { Clock, CircleCheck, ArrowRight } from "lucide-react";
 import PolicySection
     from "../components/PolicySection";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 
 

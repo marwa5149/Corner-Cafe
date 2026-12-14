@@ -1,11 +1,16 @@
-
-import { Link } from "react-router";
-import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { useState, type FormEvent } from "react";
 import { useCart } from "../hooks/useCart";
 
 function Checkout() {
   const [fulfillment, setFulfillment] = useState("pickup");
   const { cart } = useCart();
+  const navigate = useNavigate();
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    navigate("/confirmation");
+  };
 
   const itemCount = cart.reduce(
     (total, item) => total + item.quantity,
@@ -24,7 +29,9 @@ function Checkout() {
     <main className="bg-[#FFF8F5] px-4 sm:px-6 lg:pl-12 lg:pr-6 py-4">
       <div>
         <div className="flex items-center gap-1 flex-wrap">
-          <h4 className="text-xs font-['DM_Sans'] text-[#43251B]">Home</h4>
+         <Link to="/">
+          <h4 className="hover:text-[#AD8987] transition-colors duration-300 text-xs font-['DM_Sans'] text-[#43251B]">Home</h4>
+         </Link>
 
           <img
             className="h-4 w-3 shrink-0"
@@ -32,9 +39,16 @@ function Checkout() {
             alt=""
           />
 
-          <h4 className="text-xs font-['DM_Sans'] text-[#43251B]">
-            Shopping Cart
+          <Link
+           to="/cart"
+            className="hover:text-[#AD8987] transition-colors duration-300 text-xs font-['DM_Sans'] text-[#43251B] "
+>
+          <h4 className="text-xs font-['DM_Sans']">
+              Shopping Cart
           </h4>
+         </Link>
+           
+          
 
           <img
             className="h-4 w-3 shrink-0"
@@ -63,7 +77,12 @@ function Checkout() {
               <span className="text-[#43251B] text-xs">✓</span>
             </div>
 
-            <span className="text-[#43251B] text-xs">Cart</span>
+            <Link
+                to="/cart"
+                className="hover:text-[#AD8987] transition-colors duration-300 text-xs font-['DM_Sans'] text-[#43251B]"
+>
+                <span className="text-xs">Cart</span>
+           </Link>
 
             <img
               className="w-3 h-3"
@@ -90,7 +109,10 @@ function Checkout() {
 
       <div className="mt-2 flex flex-col lg:flex-row lg:items-start gap-6">
         <div className="w-full lg:flex-1 lg:max-w-[570px] min-w-0">
-          <div className="mt-6 w-full rounded-2xl bg-white p-4 sm:p-6 shadow-sm">
+          <form
+            onSubmit={handleSubmit}
+            className="mt-6 w-full rounded-2xl bg-white p-4 sm:p-6 shadow-sm"
+          >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 shrink-0 rounded-full bg-[#FFF1E8] flex items-center justify-center">
@@ -125,6 +147,7 @@ function Checkout() {
 
                 <input
                   type="text"
+                  required
                   placeholder="Marwa Thiab"
                   className="w-full min-w-0 rounded-full bg-[#FFF8F5] px-4 py-3 text-sm font-['DM_Sans'] outline-none"
                 />
@@ -137,7 +160,10 @@ function Checkout() {
 
                 <input
                   type="tel"
-                  placeholder="+970 59 123 4567"
+                  required
+                  maxLength={10}
+                  pattern="059[0-9]{7}"
+                  placeholder="059 123 4567"
                   className="w-full min-w-0 rounded-full bg-[#FFF8F5] px-4 py-3 text-sm font-['DM_Sans'] outline-none"
                 />
               </div>
@@ -221,6 +247,7 @@ function Checkout() {
 
                 <input
                   type="text"
+                  required
                   placeholder="Enter your delivery address"
                   className="w-full rounded-full bg-[#FFF8F5] px-4 py-3 text-sm font-['DM_Sans'] outline-none"
                 />
@@ -248,7 +275,7 @@ function Checkout() {
             <div className="rounded-2xl bg-[#F8E4D6] p-3 sm:p-4">
               <h3 className="mb-1 text-base font-semibold font-['DM_Sans'] text-[#43251B] flex items-center gap-2">
                 <img
-                  src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtY3JlZGl0LWNhcmQgcHJldmlldy1pY29uIj48cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIHg9IjIiIHk9IjUiIHJ4PSIyIi8+PGxpbmUgeDE9IjIiIHgyPSIyMiIHkxPSIxMCIgeTI9IjEwIi8+PHBhdGggZD0iTTYgMTRoMiIvPjwvc3ZnPg=="
+                  src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0MzI1MUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jcmVkaXQtY2FyZCBwcmV2aWV3LWljb24iPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIxNCIgeD0iMiIgeT0iNSIgcng9IjIiLz48bGluZSB4MT0iMiIgeDI9IjIyIiB5MT0iMTAiIHkyPSIxMCIvPjxwYXRoIGQ9Ik02IDE0aDIiLz48L3N2Zz4="
                   alt="Payment"
                   className="w-5 h-5 shrink-0"
                 />
@@ -289,18 +316,18 @@ function Checkout() {
               </p>
             </div>
 
-            <Link
-              to="/confirmation"
+            <button
+              type="submit"
               className="mt-5 block w-full rounded-full bg-[#43251B] py-3 text-center text-sm font-semibold font-['DM_Sans'] text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#5A3C2A]"
             >
               Confirm Order →
-            </Link>
+            </button>
 
             <p className="mt-2 text-center text-[10px] font-['DM_Sans'] text-[#43251B]">
               By clicking confirm, you place an immediate kitchen order with Corner
               Cafe.
             </p>
-          </div>
+          </form>
         </div>
 
         <div className="w-full lg:flex-1 lg:min-w-0 mt-0 lg:mt-6">
