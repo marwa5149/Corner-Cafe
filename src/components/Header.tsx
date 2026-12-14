@@ -2,8 +2,8 @@ import { Search, ShoppingBag, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import cafelogo from "../assets/icon.png";
-import { useEffect, useState } from "react";
-
+import { useState } from "react";
+import { useCart } from "../hooks/useCart";
 
 const linkStyle = `
   transition-colors duration-200
@@ -19,7 +19,10 @@ export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
     const [userSeacrh, setUserSearch] = useState("");
-
+    const { cart } = useCart();
+    const cartCount = cart.reduce(
+        (total, item) => total + item.quantity, 0
+    );
     return (
         <header className="bg-stone-50 text-[#544744]  shadow-md ">
 
@@ -63,9 +66,9 @@ export default function Header() {
 
                     <Link to="/cart" aria-label="Shopping Cart" className="relative">
                         <ShoppingBag size={22} className={iconStyle} />
-                        <span className="absolute -top-4 -right-3 bg-[#43251C] text-sm rounded-full  text-white w-5 h-5 text-center  ">
-                            2
-                        </span>
+                        { cartCount > 0 &&   <span className="absolute -top-4 -right-3 bg-[#43251C] text-sm rounded-full  text-white w-5 h-5 text-center  ">
+                            {cartCount}
+                        </span>}
                     </Link>
                 </div>
             </div>

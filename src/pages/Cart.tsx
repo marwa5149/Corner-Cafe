@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
-import { BadgeCheck, Armchair, ClockCheck, Coffee, Store, Trash, TextPen, NotepadText, DollarSign, CircleExclamationPoint, ArrowRight, LockKeyhole } from "lucide-react"
+import { BadgeCheck, Armchair, ClockCheck, Coffee, Store, Trash, TextPen, NotepadText, CircleExclamationPoint, ArrowRight, ShoppingCart, LockKeyhole } from "lucide-react"
 import CartItem from "../components/CartItem";
-import pic from "../assets/example.jpg";
-import { useState } from "react";
 
+import { useCart } from "../hooks/useCart";
 const linkStyle = `
   transition-colors duration-200
   hover:text-[#A47755]
@@ -14,9 +13,20 @@ const linkStyle = `
 font-bold
 text-[#544744]
 `;
+const buttonClass = `bg-[#43251C] text-white p-4 self-center rounded-4xl mt-6 w-full flex justify-center gap-2 transition-colors duration-200
+                               hover:bg-[#A47755]
+                             focus-visible:outline-2
+                            focus-visible:outline-[#A47755]
+                              focus-visible:outline-offset-4
+                              focus-visible:rounded-sm 
+                              max-w-xs
+                              mx-auto`
 
 export default function Cart() {
-    const [showItem, setShowItem] = useState(true);
+    const { cart, increaseQuantity, decreaseQuantity, removeFromCart, clearCart } = useCart();
+    const Price = cart.reduce(
+        (total, item) => total + Number(item.price) * item.quantity, 0
+    );
     return (
 
         <section>
@@ -28,7 +38,10 @@ export default function Cart() {
 
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-10  text-[#43251C]">
+                <div className={`grid grid-cols-1 ${cart.length === 0
+                    ? "md:grid-cols-1"
+                    : "md:grid-cols-[2fr_1fr]"
+                    } gap-10 text-[#43251C]`}>
                     <div>
                         <div className="space-y-2">
 
@@ -40,20 +53,35 @@ export default function Cart() {
                         <div className="bg-white p-5 rounded-3xl mt-4" >
                             <div className="font-bold flex justify-between pb-2 border-b-2 border-[#A47755]/10 ">
                                 <span >Selected Treats</span>
-                                <button className={"flex transition-colors duration-200 hover:text-[#A47755] text-sm font-medium"}>
+                                <button className={"flex transition-colors duration-200 hover:text-[#A47755] text-sm font-medium"}
+                                    onClick={clearCart}>
                                     <Trash size={18} />
                                     <span> Clear Entire Cart</span>
                                 </button>
                             </div>
-                            {showItem && <CartItem
-                                name="Iced Spanish Latte"
-                                price={18}
-                                quantity={2}
-                                pic={pic}
-                                tags={["Medium", "yay", "Mesho"]}
-                                onRemove={() => setShowItem(false)}
-                            />}
+                            {cart.map((item) => (
+                                <CartItem
+                                    key={item.id}
+                                    name={item.name}
+                                    price={Number(item.price)}
+                                    quantity={item.quantity}
+                                    pic={item.mainImage}
+                                    tags={[item.category]}
+                                    onRemove={() => { removeFromCart(item.id) }}
+                                    onIncrease={() => increaseQuantity(item.id)}
+                                    onDecrease={() => decreaseQuantity(item.id)}
 
+                                />
+                            ))}
+                            {cart.length === 0 && <>
+                                <div className="font-bold pb-4 border-b-2 border-[#A47755]/10 text-center items-center mt-5">
+                                    <ShoppingCart size={40} className="mx-auto mb-2" />
+                                    <p>YOUR CART IS EMPTY </p>
+                                    <Link to="/menu" className={buttonClass} >Shop now</Link>
+                                </div>
+                            </>
+
+                            }
                         </div>
 
                         <div className="bg-[#FFF1E8] p-5 rounded-3xl mt-4">
@@ -68,7 +96,7 @@ export default function Cart() {
                             />
                         </div>
                     </div>
-                    <div>
+                    {cart.length !== 0 && < div >
                         <div className="flex gap-2 px-4 py-1 rounded-full bg-[#F2DFCF] text-[#43251C] text-sm justify-self-end">
                             <Store size={18}></Store>
                             <span>Free in-store pickup • Ready in 10-15 mins</span>
@@ -81,7 +109,7 @@ export default function Cart() {
                             <div className="flex justify-between pb-2">
                                 <span>Items Subtotal:</span>
 
-                                <span className="flex">  <DollarSign size={15} className="translate-y-[5px]" />price</span>
+                                <span className="flex">  ₪ {Price.toFixed(2)}</span>
                             </div>
                             <div className="flex justify-between pb-2  border-b-2  border-[#A47755]/10">
 
@@ -94,15 +122,10 @@ export default function Cart() {
                                     <h3 className="font-['Playfair_Display'] font-bold text-xl md:text-2xl"> Estimated Total</h3>
                                     <span className="text-xs">Includes taxes & discounts</span>
                                 </div>
-                                <span className="flex text-2xl font-bold">  <DollarSign size={22} className=" translate-y-[10px]" />price</span>
+                                <span className="flex text-2xl font-bold">  ₪{Price.toFixed(2)}</span>
 
                             </div>
-                            <Link to="/Checkout" className="bg-[#43251C] text-white p-4 self-center rounded-4xl mt-6 w-full flex justify-center gap-2 transition-colors duration-200
-                               hover:bg-[#A47755]
-                             focus-visible:outline-2
-                            focus-visible:outline-[#A47755]
-                              focus-visible:outline-offset-4
-                              focus-visible:rounded-sm">Proceed to Checkout<ArrowRight /> </Link>
+                            <Link to="/Checkout" className={buttonClass}>Proceed to Checkout<ArrowRight /> </Link>
                             <span className="flex justify-center mt-1 border-b-2 pb-6 border-[#43251C]/10"> <LockKeyhole size={14} className="translate-y-[3px]" />Encrypted payment at pickup or mobile checkout</span>
                             <span className="flex ml-2 mt-2 gap-2"><Coffee size={15} className="translate-y-[3px]" />Prepared fresh upon arrival for best warmth </span>
                             <span className="flex ml-2 gap-2"><ClockCheck size={15} className="translate-y-[3px]" />Ready in approximately 10-15 minutes</span>
@@ -116,7 +139,7 @@ export default function Cart() {
                                 <span>Quiet study tables and sunlit counter seating available right now.</span>
                             </div>
                         </div>
-                    </div>
+                    </div>}
                 </div>
 
             </article>

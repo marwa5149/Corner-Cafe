@@ -1,48 +1,53 @@
-interface Product {
-    id: string;
-    name: string;
-    price: number;
-    category: string;
-    mainImage: string;
-    shortDescription: string;
+
+import type { Product } from '../types/product'
+
+type ProductCardProps = {
+    product: Product
+    onViewDetails: (product: Product) => void
 }
 
-interface ProductCardProps {
-    product: Product;
-}
+function ProductCard({ product, onViewDetails }: ProductCardProps) {//from dad
+    return (             //1    ,2             ,3          ,4                      ,5       ,6  ,7                 300ms ,8                   9,             
+        <article className="group overflow-hidden rounded-3xl border border-[#eadbd2] bg-white p-3 transition duration-300 hover:-translate-y-1 hover:shadow-lg  flex h-full flex-col">
 
-function ProductCard({ product }: ProductCardProps) {
-    return (
-        <div className="bg-white rounded-2xl p-3">
-            <div className="relative">
+            {/* imag in square1     ,1        ,2             ,3           ,4                                */}
+            <div className="aspect-[3/3] overflow-hidden rounded-2xl bg-[#eadbd2]">
                 <img
                     src={product.mainImage}
                     alt={product.name}
-                    className="w-full h-48 object-cover rounded-xl"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
-                <span className="absolute top-2 left-2 bg-[#FFF8F5] rounded-full px-3 py-1 text-xs font-['DM_Sans'] text-[#5A3C2A]">
-                    {product.category}
-                </span>
-
             </div>
 
-            <div className="flex justify-between items-start mt-3 gap-2">
-                <h3 className="font-['Playfair_Display'] text-lg text-[#43251B]">
-                    {product.name}</h3>
-                <span className="font-['Playfair_Display'] font-bold text-[#43251B]">
-                    ${product.price}</span>
+            {/* txt undr imag1 */}
+            <div className="px-2 pb-2 pt-4 flex flex-1 flex-col">
+
+                <div className="flex min-h-14 items-start justify-between gap-2">
+                    <h3 className="min-w-0 flex-1 line-clamp-2 font-serif text-lg font-bold leading-7">
+                        {product.name}
+                    </h3>
+
+                    <span className="shrink-0 whitespace-nowrap text-sm font-semibold">
+                        {product.price} ₪
+                    </span>
+                </div>
+
+                <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#806c62]">
+                    {product.shortDescription}
+                </p>
+
+                {/* btn al viw */}
+                <button
+                    type="button"
+                    onClick={() => onViewDetails(product)}
+                    className="mt-auto w-full rounded-full bg-[#f9e8dc] px-3 py-3 text-sm font-semibold text-[#43251c] transition hover:bg-[#43251c] hover:text-white"
+                >
+                    View Product
+                </button>
+
             </div>
-
-            <p className="font-['DM_Sans'] text-sm text-[#5A3C2A] mt-1 line-clamp-2">
-                {product.shortDescription}
-            </p>
-
-            <button className="transition-all delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 hover:bg-[#F5BDBB] shadow-md w-full mt-4 bg-[#FAD1D0] rounded-full py-2 text-sm font-['DM_Sans'] text-[#43251B]">
-                View Product
-            </button>
-
-        </div>
-    );
+        </article>
+    )
 }
 
-export default ProductCard;
+export default ProductCard

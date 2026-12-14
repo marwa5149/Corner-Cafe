@@ -6,6 +6,8 @@ import Footer from './components/Footer'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import Cart from './pages/Cart';
 import Home from './pages/home';
+import Menu from './pages/menu';
+import Checkout from './pages/Checkout';
 //import Menu from './pages/Menu';
 
 function App() {
@@ -20,9 +22,9 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/menu" element={<div>Menu</div>} />
+          <Route path="/menu" element={<Menu />} />
           <Route path="/contact" element={<div>contact</div>} />
-          <Route path="/Checkout" element={<div>Checkout</div>} />
+          <Route path="/Checkout" element={<Checkout />} />
 
           <Route path="/cart" element={<Cart />} />
 
