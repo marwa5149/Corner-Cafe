@@ -1,14 +1,15 @@
-import { Link, useNavigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import { useState, type FormEvent } from "react";
 import { useCart } from "../hooks/useCart";
 
 function Checkout() {
   const [fulfillment, setFulfillment] = useState("pickup");
-  const { cart } = useCart();
+  const { cart, clearCart} = useCart();
   const navigate = useNavigate();
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    clearCart();
     navigate("/confirmation");
   };
 
@@ -24,6 +25,8 @@ function Checkout() {
 
   const deliveryFee = fulfillment === "delivery" ? 10 : 0;
   const total = subtotal + deliveryFee;
+
+  if (cart.length === 0) return <Navigate to="/cart" replace />;
 
   return (
     <main className="bg-[#FFF8F5] px-4 sm:px-6 lg:pl-12 lg:pr-6 py-4">
