@@ -4,11 +4,13 @@ import { useCart } from "../hooks/useCart";
 
 function Checkout() {
   const [fulfillment, setFulfillment] = useState("pickup");
+  const [orderPlaced, setOrderPlaced] = useState(false);
   const { cart, clearCart} = useCart();
   const navigate = useNavigate();
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setOrderPlaced(true);
     clearCart();
     navigate("/confirmation");
   };
@@ -26,7 +28,9 @@ function Checkout() {
   const deliveryFee = fulfillment === "delivery" ? 10 : 0;
   const total = subtotal + deliveryFee;
 
-  if (cart.length === 0) return <Navigate to="/cart" replace />;
+  if (cart.length === 0 && !orderPlaced) {
+  return <Navigate to="/cart" replace />;
+ }
 
   return (
     <main className="bg-[#FFF8F5] px-4 sm:px-6 lg:pl-12 lg:pr-6 py-4">
